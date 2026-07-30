@@ -17,3 +17,7 @@ class NeetCodeStackTest(unittest.TestCase):
         minStack.pop()
         self.assertEqual(minStack.top(), 2)
         self.assertEqual(minStack.getMin(), 1)
+
+    def test_eval_rnp(self):
+        self.assertEqual(n.evalRPN(["1","2","+","3","*","4","-"]), 5)
+        self.assertEqual(n.evalRPN(["10","6","9","3","+","-11","*","/","*","17","+","5","+"]), 22)

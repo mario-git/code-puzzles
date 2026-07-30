@@ -39,3 +39,36 @@ class MinStack:
 
     def getMin(self) -> int:
         return self.min_stack[-1]
+
+# https://neetcode.io/problems/evaluate-reverse-polish-notation
+def evalRPN(tokens: List[str]) -> int:
+    stack = []
+    operators = set(["+", "-", "*", "/"])
+    for curr in tokens:
+        if str.isdigit(curr.lstrip("-")):
+            stack.append(curr)
+            continue
+        b = stack.pop()
+        a = stack.pop()
+        if not curr in operators: raise Exception("Nein!")
+        res = eval(a + curr + b)
+        stack.append(str(int(res)))
+    return int(stack[0])
+
+# another working solution, no "eval" but goes slower
+def evalRPN_another(tokens: List[str]) -> int:
+    stack = []
+    ops = {
+        "+": lambda a, b: a+b,
+        "-": lambda a, b: a-b,
+        "*": lambda a, b: a*b,
+        "/": lambda a, b: int(a / b),
+    }
+    for curr in tokens:
+        if str.isdigit(curr.lstrip("-")):
+            stack.append(int(curr))
+            continue
+        b = stack.pop()
+        a = stack.pop()
+        stack.append(ops[curr](a, b))
+    return stack[0]
