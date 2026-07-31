@@ -72,3 +72,14 @@ def evalRPN_another(tokens: List[str]) -> int:
         a = stack.pop()
         stack.append(ops[curr](a, b))
     return stack[0]
+
+# https://neetcode.io/problems/daily-temperatures
+def dailyTemperatures(temperatures: List[int]) -> List[int]:
+    stack = []
+    res = [0] * len(temperatures)
+    for idx, t in enumerate(temperatures):
+        while stack and t > stack[-1][1]:
+            res_idx = stack.pop()[0]
+            res[res_idx] = idx-res_idx
+        stack.append((idx, t))
+    return res

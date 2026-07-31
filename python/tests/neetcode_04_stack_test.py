@@ -21,3 +21,7 @@ class NeetCodeStackTest(unittest.TestCase):
     def test_eval_rnp(self):
         self.assertEqual(n.evalRPN(["1","2","+","3","*","4","-"]), 5)
         self.assertEqual(n.evalRPN(["10","6","9","3","+","-11","*","/","*","17","+","5","+"]), 22)
+
+    def test_daily_temperatures(self):
+        self.assertEqual(n.dailyTemperatures([30,38,30,36,35,40,28]), [1,4,1,2,1,0,0])
+        self.assertEqual(n.dailyTemperatures([22,21,20]), [0,0,0])
