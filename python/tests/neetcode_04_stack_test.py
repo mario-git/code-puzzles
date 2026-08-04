@@ -25,3 +25,8 @@ class NeetCodeStackTest(unittest.TestCase):
     def test_daily_temperatures(self):
         self.assertEqual(n.dailyTemperatures([30,38,30,36,35,40,28]), [1,4,1,2,1,0,0])
         self.assertEqual(n.dailyTemperatures([22,21,20]), [0,0,0])
+
+    def test_car_fleet(self):
+        self.assertEqual(n.carFleet(target = 10, position = [1,4], speed = [3,2]), 1)
+        self.assertEqual(n.carFleet(target = 10, position = [4,1,0,7], speed = [2,2,1,1]), 3)
+        self.assertEqual(n.carFleet(target=12, position=[10,8,0,5,3], speed=[2,4,1,1,3]), 3)

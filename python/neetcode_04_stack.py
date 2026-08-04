@@ -83,3 +83,16 @@ def dailyTemperatures(temperatures: List[int]) -> List[int]:
             res[res_idx] = idx-res_idx
         stack.append((idx, t))
     return res
+
+# https://neetcode.io/problems/car-fleet
+def carFleet(target: int, position: List[int], speed: List[int]) -> int:
+    position = list(enumerate(position))
+    position.sort(key=lambda x: x[1], reverse=True)
+    last_fleet_speed = 0
+    fleets_count = 0
+    for idx, v in position:
+        hours_to_target = (target-v)/speed[idx]
+        if last_fleet_speed < hours_to_target:
+            fleets_count += 1
+            last_fleet_speed = hours_to_target
+    return fleets_count
