@@ -24,31 +24,32 @@
   ;31507434
   )
 
+(def waypoints "roygbv")
+(def waypoints-length (count waypoints))
+(defn get-distance [start-idx end-idx] (+ (if (< start-idx end-idx) 0 waypoints-length) (- end-idx start-idx)))
+
+(defn rearrange [program]
+  (let [program-hashtable (frequencies program)]
+    (->> (for [w-ref (apply str (concat (take 1 waypoints) (reverse (rest waypoints))))
+               :when (some? (some (set program) [w-ref]))
+               :let [x (repeat (program-hashtable w-ref) w-ref)]]
+           x) (apply concat) (apply str))))
 
 (defn day2
   "https://adventofcode.com/2026/day/2"
-  [program]
-  (let [waypoints-ref "roygbv"
-        waypoints-ref-length (count waypoints-ref)]
-    (loop [position (first waypoints-ref)
-           target (first program)
-           targets-left (rest program)
-           res 0]
-      (if (nil? target)
-        res
-        (let [start-idx (string/index-of waypoints-ref position)
-              end-idx (string/index-of waypoints-ref target)
-              distance (+ (if (< start-idx end-idx) 0 waypoints-ref-length) (- end-idx start-idx))]
-          (recur target
-                 (first targets-left)
-                 (rest targets-left)
-                 (+ res distance)))))))
-
-(comment
-  ;part 1
-  (day2 (string/replace  (slurp "src/advent_of_code/inputs/2026_02.txt") "\n" ""))
-  ;3544
-
-  ;part 2
-  ;...
-  )
+  ([program rearrange?]
+   (let [program-ref (if rearrange? (rearrange program) program)]
+     (loop [position (first waypoints)
+            target (first program-ref)
+            targets-left (rest program-ref)
+            res 0]
+       (if (nil? target)
+         res
+         (let [start-idx (string/index-of waypoints position)
+               end-idx (string/index-of waypoints target)
+               distance (get-distance start-idx end-idx)]
+           (recur target
+                  (first targets-left)
+                  (rest targets-left)
+                  (+ res distance)))))))
+  ([program] (day2 program false)))
