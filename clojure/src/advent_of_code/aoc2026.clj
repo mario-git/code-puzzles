@@ -53,3 +53,9 @@
                   (rest targets-left)
                   (+ res distance)))))))
   ([program] (day2 program false)))
+
+(defn day3
+  "https://adventofcode.com/2026/day/3"
+  [input-map]
+  ;tadaaa
+  1)
